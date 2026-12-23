@@ -1,0 +1,12 @@
+== Table 3: effect of the number of possible seeds (N=1000, F=200, K=181)
+none 9.677759299415696e-07
+influenced seed, variants 2^10 unsafe 0.0009905121504585265 K needed 259
+influenced seed, variants 2^20 unsafe 0.637520408128509 K needed 319
+== Table 4, exact column: {61: 0.004643832603472115, 100: 0.00037019224714033384} (other columns: order.c)
+== Lemma 2: exposure of own nodes never raises the risk; largest increase over x = 1..199: 0.0
+exclusion of 0/50/100 offenders, K: [181, 103, 58]
+== Captured share when each node may name v candidates (N=1000, 20% coordinated, 200 elections)
+Zipf 0 {(100, 1): 0.83, (100, 3): 0.994, (100, 10): 1.0, (200, 1): 0.595, (200, 3): 0.859, (200, 10): 0.992}
+Zipf 1.0 {(100, 1): 0.711, (100, 3): 0.741, (100, 10): 0.746, (200, 1): 0.598, (200, 3): 0.708, (200, 10): 0.734}
+== K at N=1000, beta=0.2: {0.001: 85, 1e-06: 181, 1e-09: 259, 1e-12: 319}
+== K at N=1000, eps=1e-6: {0.1: 52, 0.15: 94, 0.2: 181, 0.25: 382, 0.3: 796}

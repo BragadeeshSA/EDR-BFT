@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite it as below."
+title: "EDR-BFT: simulator, prototype and results"
+type: software
+version: "1.0.0"
+date-released: "2026-12-23"
+license: MIT
+repository-code: "https://github.com/BragadeeshSA/EDR-BFT"
+authors:
+  - family-names: "Srinivasan Ananthanarayanan"
+    given-names: "Bragadeesh"
+    affiliation: "Dr. APJ Abdul Kalam School of Engineering, Garden City University, Bengaluru, India"

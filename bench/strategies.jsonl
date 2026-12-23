@@ -1,0 +1,8 @@
+{"N":100,"F":20,"K":25,"strategy":0,"epochs":10000000,"unsafe":249564,"exposed_per_run":0.00}
+{"N":100,"F":20,"K":25,"strategy":1,"epochs":10000000,"unsafe":72834,"exposed_per_run":9.00}
+{"N":100,"F":20,"K":25,"strategy":2,"epochs":10000000,"unsafe":43481,"exposed_per_run":14.60}
+{"N":100,"F":20,"K":25,"strategy":3,"epochs":10000000,"unsafe":36947,"exposed_per_run":19.91}
+{"N":100,"F":20,"K":43,"strategy":0,"epochs":10000000,"unsafe":14035,"exposed_per_run":0.00}
+{"N":100,"F":20,"K":43,"strategy":1,"epochs":10000000,"unsafe":2310,"exposed_per_run":9.00}
+{"N":100,"F":20,"K":43,"strategy":2,"epochs":10000000,"unsafe":1469,"exposed_per_run":18.34}
+{"N":100,"F":20,"K":43,"strategy":3,"epochs":10000000,"unsafe":1454,"exposed_per_run":19.58}

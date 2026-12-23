@@ -1,0 +1,21 @@
+== Paper: smallest safe committee at eps = 1e-6
+0.1 [28, 43, 49, 52, 55] binomial 55 Hoeffding 127
+0.15 [43, 67, 85, 94, 106] binomial 106 Hoeffding 208
+0.2 [61, 112, 151, 181, 223] binomial 229 Hoeffding 391
+0.25 [76, 166, 271, 382, 604] binomial 646 Hoeffding 997
+0.3 [91, 226, 436, 796, 3010] binomial 4345 Hoeffding 6217
+5 of 1000, beta .2: 0.2625
+exclusion of 0/50/100 Byzantine: [181, 103, 58]
+== Paper: captured share of a top-M pool (mean of 200 elections)
+Zipf 0 {50: 0.991, 100: 0.829, 200: 0.595, 400: 0.434, 800: 0.25}
+Zipf 0.5 {50: 0.885, 100: 0.789, 200: 0.577, 400: 0.42, 800: 0.25}
+Zipf 1.0 {50: 0.733, 100: 0.718, 200: 0.595, 400: 0.42, 800: 0.25}
+== Paper: grinding
+2^0 9.677759299415696e-07 181
+2^10 0.0009905121504585265 259
+2^20 0.637520408128509 319
+2^30 1.0 370
+== Paper: fairness
+(20, 5) total 50000 range 2440 2570 sd 36.6 chi2 13.6 p 0.81
+(100, 31) total 310000 range 2990 3233 sd 47.7 chi2 105.1 p 0.32
+(1000, 181) total 1810000 range 1667 1939 sd 38.9 chi2 1020.1 p 0.31
