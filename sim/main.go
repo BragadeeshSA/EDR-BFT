@@ -37,6 +37,12 @@ type Cfg struct {
 	BlsSign  float64
 	Timeout  float64
 	Seed     int64
+	Regions  int     // > 0: nodes are placed at random in this many regions (Delay is then not used)
+	RNear    float64 // s one way inside a region
+	RLo, RHi float64 // s one way between two regions, uniform per pair of regions
+	BWSpread float64 // each node's bandwidth is uniform in BW*(1-x) .. BW*(1+x)
+	Loss     float64 // probability that a message needs a retransmission (may repeat)
+	RTO      float64 // s added by each retransmission
 }
 
 const (
@@ -144,23 +150,63 @@ type Sim struct {
 	stop           bool
 	lat            []float64
 	started, ldone int
+	bw             []float64
+	reg            []int
+	rd             [][]float64
 }
 
-func (s *Sim) delay() float64 { return s.c.Delay * (1 + s.c.Jit*s.r.ExpFloat64()) }
-func (s *Sim) push(e Ev)      { s.seq++; e.seq = s.seq; s.h.push(e) }
+func (s *Sim) delay(a, b int32) float64 {
+	d := s.c.Delay
+	if s.c.Regions > 0 {
+		d = s.rd[s.reg[a]][s.reg[b]]
+	}
+	d *= 1 + s.c.Jit*s.r.ExpFloat64()
+	if s.c.Loss > 0 {
+		for s.r.Float64() < s.c.Loss {
+			d += s.c.RTO
+		}
+	}
+	return d
+}
+
+// conditions that differ between nodes; drawn from their own source, so every protocol gets the same network for a seed
+func (s *Sim) conditions() {
+	r := rand.New(rand.NewSource(s.c.Seed + 777))
+	s.bw = make([]float64, s.c.N)
+	s.reg = make([]int, s.c.N)
+	for i := range s.bw {
+		s.bw[i] = s.c.BW
+		if s.c.BWSpread > 0 {
+			s.bw[i] = s.c.BW * (1 + s.c.BWSpread*(2*r.Float64()-1))
+		}
+		if s.c.Regions > 0 {
+			s.reg[i] = r.Intn(s.c.Regions)
+		}
+	}
+	s.rd = make([][]float64, s.c.Regions)
+	for i := range s.rd {
+		s.rd[i] = make([]float64, s.c.Regions)
+		s.rd[i][i] = s.c.RNear
+		for j := 0; j < i; j++ {
+			s.rd[i][j] = s.c.RLo + (s.c.RHi-s.c.RLo)*r.Float64()
+			s.rd[j][i] = s.rd[i][j]
+		}
+	}
+}
+func (s *Sim) push(e Ev) { s.seq++; e.seq = s.seq; s.h.push(e) }
 func (s *Sim) send(from, to int32, size float64, e Ev) {
 	if s.silent[from] {
 		return
 	}
 	s.io[from] = math.Max(s.now, s.io[from]) + s.c.Msg
-	t := math.Max(s.io[from], s.up[from]) + size*8/s.c.BW
+	t := math.Max(s.io[from], s.up[from]) + size*8/s.bw[from]
 	s.up[from] = t
 	s.msgs++
 	s.bytes += size
 	if s.silent[to] {
 		return
 	}
-	e.t = t + s.delay()
+	e.t = t + s.delay(from, to)
 	e.to = to
 	e.size = size
 	s.push(e)
@@ -420,7 +466,7 @@ func (s *Sim) run() {
 			if e.typ != mLearn {
 				i = g.idx[e.to]
 			}
-			t := math.Max(s.now, s.down[e.to]) + e.size*8/s.c.BW
+			t := math.Max(s.now, s.down[e.to]) + e.size*8/s.bw[e.to]
 			s.down[e.to] = t
 			if s.c.Msg > 0 {
 				s.io[e.to] = math.Max(t, s.io[e.to]) + s.c.Msg
@@ -547,6 +593,7 @@ func main() {
 	s := &Sim{c: c, r: rand.New(rand.NewSource(c.Seed))}
 	s.up, s.down, s.cpu, s.silent = make([]float64, c.N), make([]float64, c.N), make([]float64, c.N), make([]bool, c.N)
 	s.io = make([]float64, c.N)
+	s.conditions()
 	p := make([]int32, c.N)
 	for i, v := range s.r.Perm(c.N) {
 		p[i] = int32(v)
