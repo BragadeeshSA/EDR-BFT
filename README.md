@@ -1,10 +1,12 @@
 # EDR-BFT
 
-Code and raw results for the paper *EDR-BFT: Evidence-Based Committee Selection with a Fixed Pool and a Unique Seed for Consortium Blockchains* by Bragadeesh Srinivasan Ananthanarayanan, Garden City University, Bengaluru, India.
+Code and raw results for the paper *EDR-BFT: Evidence-Based Committee Selection with a Fixed Pool and a Unique Seed for Consortium Blockchains* by Bragadeesh Srinivasan Ananthanarayanan, Jayakumar Chandrasekaran and Surendar Madhawa, Garden City University, Bengaluru, India.
 
 EDR-BFT selects a small committee that runs Byzantine fault-tolerant consensus for a consortium blockchain. A node leaves the candidate pool only on cryptographic proof that it voted twice, the pool is final before the random seed exists, and the seed is a threshold signature with a single valid value.
 
 ![The steps of EDR-BFT](figures/p1_fig1.png)
+
+**New here?** The [project overview](docs/PROJECT_OVERVIEW.md) explains the question, the method, the results and the structure of this repository in plain language.
 
 ## Quick start
 
@@ -31,6 +33,7 @@ python make_figures.py    # redraws all figures from the stored results
 | `order.c`, `late.c` | Risk when the pool stays open after the seed (`late.c` is the fast version for K = 181) | Section 5.3 |
 | `check_published.py` | Failure probabilities compared with values published in related work | Section 7.11 |
 | `results/` | Raw results of all runs | Section 7 |
+| `docs/PROJECT_OVERVIEW.md` | Overview of the project in plain language | |
 | `make_figures.py`, `figures/` | Figures 1 to 5 | |
 
 ## Reproducing the tables
